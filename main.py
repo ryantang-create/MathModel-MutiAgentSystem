@@ -23,6 +23,13 @@ import os
 import argparse
 from pathlib import Path
 
+# 加载 .env 文件
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 # 禁用输出缓冲，确保日志实时可见
 os.environ["PYTHONUNBUFFERED"] = "1"
 if hasattr(sys.stdout, 'reconfigure'):

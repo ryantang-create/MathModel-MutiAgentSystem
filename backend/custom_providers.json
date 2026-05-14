@@ -42,7 +42,7 @@
         "api_format": "anthropic",
         "auth_field": "anthropic_auth_token"
       },
-      "api_key": "sk-kimi-NaXQFjsH1rOyETCMkf44MG18GaBlWTdGbhCqvhXgLQK5iBapU4wrpGORKHzbVX1y",
+      "api_key": "sk-kimi-d1eSw89MwVh8f4qosVRjXwQuybk1K50VotZXRqmb1WIAugHfGb4YFeFTMRY6su6J",
       "api_host": "https://api.kimi.com/coding",
       "models": [
         {

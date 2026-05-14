@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="533.005336pt" height="317.558402pt" viewBox="0 0 533.005336 317.558402" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-05-14T01:44:10.563470</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 317.558402 
+L 533.005336 317.558402 
+L 533.005336 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 67.961499 234.474341 
+L 525.805336 234.474341 
+L 525.805336 23.391562 
+L 67.961499 23.391562 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 88.772583 234.474341 
+L 122.749862 234.474341 
+L 122.749862 58.562791 
+L 88.772583 58.562791 
+z
+" clip-path="url(#pe7c594c279)" style="fill: #0f4d92; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 131.244182 234.474341 
+L 165.221461 234.474341 
+L 165.221461 125.129239 
+L 131.244182 125.129239 
+z
+" clip-path="url(#pe7c594c279)" style="fill: #8bcf8b; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 173.715781 234.474341 
+L 207.69306 234.474341 
+L 207.69306 202.303724 
+L 173.715781 202.303724 
+z
+" clip-path="url(#pe7c594c279)" style="fill: #b64342; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 216.18738 234.474341 
+L 250.164659 234.474341 
+L 250.164659 33.443123 
+L 216.18738 33.443123 
+z
+" clip-path="url(#pe7c594c279)" style="fill: #42949e; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 258.658978 234.474341 
+L 292.636258 234.474341 
+L 292.636258 234.474341 
+L 258.658978 234.474341 
+z
+" clip-path="url(#pe7c594c279)" style="fill: #9a4d8e; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 301.130577 234.474341 
+L 335.107857 234.474341 
+L 335.107857 234.474341 
+L 301.130577 234.474341 
+z
+" clip-path="url(#pe7c594c279)" style="fill: #cfcece; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 343.602176 234.474341 
+L 377.579455 234.474341 
+L 377.579455 233.874724 
+L 343.602176 233.874724 
+z
+" clip-path="url(#pe7c594c279)" style="fill: #ffd700; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 386.073775 234.474341 
+L 420.051054 234.474341 
+L 420.051054 234.474341 
+L 386.073775 234.474341 
+z
+" clip-path="url(#pe7c594c279)" style="fill: #3775ba; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 428.545374 234.474341 
+L 462.522653 234.474341 
+L 462.522653 233.874724 
+L 428.545374 233.874724 
+z
+" clip-path="url(#pe7c594c279)" style="fill: #0f4d92; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 471.016973 234.474341 
+L 504.994252 234.474341 
+L 504.994252 232.817201 
+L 471.016973 232.817201 
+z
+" clip-path="url(#pe7c594c279)" style="fill: #8bcf8b; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mb285fdc080" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mb285fdc080" x="105.761222" y="234.474341" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(10.839844 301.974048) rotate(-30)">phytoplankton_mgC_m3</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mb285fdc080" x="148.232821" y="234.474341" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(60.533283 297.804517) rotate(-30)">zooplankton_mgC_m3</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mb285fdc080" x="190.70442" y="234.474341" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(99.172719 299.93718) rotate(-30)">macrophytes_gDW_m2</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mb285fdc080" x="233.176019" y="234.474341" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(160.401887 289.107493) rotate(-30)">benthos_gDW_m2</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mb285fdc080" x="275.647618" y="234.474341" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(204.31596 288.24897) rotate(-30)">silver_carp_kg_ha</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mb285fdc080" x="318.119217" y="234.474341" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(236.176041 294.375533) rotate(-30)">bighead_carp_kg_ha</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mb285fdc080" x="360.590816" y="234.474341" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(288.291645 288.807564) rotate(-30)">grass_carp_kg_ha</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mb285fdc080" x="403.062415" y="234.474341" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(331.722637 288.253658) rotate(-30)">black_carp_kg_ha</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#mb285fdc080" x="445.534014" y="234.474341" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(361.674757 295.587329) rotate(-30)">total_four_fish_kg_ha</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mb285fdc080" x="488.005613" y="234.474341" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(381.536327 308.535689) rotate(-30)">recovery_ratio_vs_baseline</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11">
+      <defs>
+       <path id="md2df9126dd" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#md2df9126dd" x="67.961499" y="234.474341" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 14px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: end" x="60.961499" y="239.48481" transform="rotate(-0 60.961499 239.48481)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#md2df9126dd" x="67.961499" y="175.599702" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 14px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: end" x="60.961499" y="180.610171" transform="rotate(-0 60.961499 180.610171)">50</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#md2df9126dd" x="67.961499" y="116.725062" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 14px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: end" x="60.961499" y="121.735531" transform="rotate(-0 60.961499 121.735531)">100</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#md2df9126dd" x="67.961499" y="57.850423" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 14px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: end" x="60.961499" y="62.860892" transform="rotate(-0 60.961499 62.860892)">150</text>
+     </g>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 14px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="30.823062" y="128.932952" transform="rotate(-90 30.823062 128.932952)">Value</text>
+    </g>
+   </g>
+   <g id="patch_13">
+    <path d="M 67.961499 234.474341 
+L 67.961499 23.391562 
+" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 67.961499 234.474341 
+L 525.805336 234.474341 
+" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="105.761222" y="54.763729" transform="rotate(-0 105.761222 54.763729)">149.40</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="148.232821" y="121.330177" transform="rotate(-0 148.232821 121.330177)">92.86</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="190.70442" y="198.504662" transform="rotate(-0 190.70442 198.504662)">27.32</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="233.176019" y="29.644061" transform="rotate(-0 233.176019 29.644061)">170.73</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="275.647618" y="230.675279" transform="rotate(-0 275.647618 230.675279)">-0.00</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="318.119217" y="230.675279" transform="rotate(-0 318.119217 230.675279)">-0.00</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="360.590816" y="230.075662" transform="rotate(-0 360.590816 230.075662)">0.51</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="403.062415" y="230.675279" transform="rotate(-0 403.062415 230.675279)">0.00</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="445.534014" y="230.075662" transform="rotate(-0 445.534014 230.075662)">0.51</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 9px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="488.005613" y="229.018139" transform="rotate(-0 488.005613 229.018139)">1.41</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Noto Sans CJK JP', 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="296.883417" y="17.391562" transform="rotate(-0 296.883417 17.391562)">after_4yr_ban</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe7c594c279">
+   <rect x="67.961499" y="23.391562" width="457.843836" height="211.082779"/>
+  </clipPath>
+ </defs>
+</svg>

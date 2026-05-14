@@ -1,0 +1,82 @@
+{
+  "model_type": "trophic_cascade_8_ODE",
+  "baseline_state": {
+    "phytoplankton_mgC_m3": 0.39521043613008866,
+    "zooplankton_mgC_m3": 36.64096552691716,
+    "macrophytes_gDW_m2": 78.87482185807315,
+    "benthos_gDW_m2": 163.8885896684547,
+    "silver_carp_kg_ha": -5e-324,
+    "bighead_carp_kg_ha": -5e-324,
+    "grass_carp_kg_ha": 0.36183844777266483,
+    "black_carp_kg_ha": 9.591560136017767e-239
+  },
+  "after_4yr_ban": {
+    "phytoplankton_mgC_m3": 149.39501309313158,
+    "zooplankton_mgC_m3": 92.86265134810381,
+    "macrophytes_gDW_m2": 27.32128572316422,
+    "benthos_gDW_m2": 170.7281945512231,
+    "silver_carp_kg_ha": -5e-324,
+    "bighead_carp_kg_ha": -5e-324,
+    "grass_carp_kg_ha": 0.5092320452193837,
+    "black_carp_kg_ha": 1.9773270693699273e-31,
+    "total_four_fish_kg_ha": 0.5092320452193837,
+    "recovery_ratio_vs_baseline": 1.4073464231178745
+  },
+  "policy_scenarios": [
+    {
+      "fishing_mortality": 0.0,
+      "F1": -5e-324,
+      "F2": -5e-324,
+      "F3": 0.5092320452193837,
+      "F4": 1.9773270693699273e-31,
+      "total_fish": 0.5092320452193837,
+      "phytoplankton": 149.39501309313158,
+      "zooplankton": 92.86265134810381,
+      "macrophytes": 27.32128572316422
+    },
+    {
+      "fishing_mortality": 0.1,
+      "F1": -5e-324,
+      "F2": -5e-324,
+      "F3": 0.45788752296758006,
+      "F4": 2.012099593774372e-91,
+      "total_fish": 0.45788752296758006,
+      "phytoplankton": 149.5936044877062,
+      "zooplankton": 92.79793322572733,
+      "macrophytes": 37.91115190051267
+    },
+    {
+      "fishing_mortality": 0.3,
+      "F1": -5e-324,
+      "F2": -5e-324,
+      "F3": 0.3999082048572044,
+      "F4": 9.56910241992473e-212,
+      "total_fish": 0.3999082048572044,
+      "phytoplankton": 149.93130918330823,
+      "zooplankton": 92.66773451801643,
+      "macrophytes": 58.535727710901405
+    },
+    {
+      "fishing_mortality": 0.5,
+      "F1": -5e-324,
+      "F2": -5e-324,
+      "F3": 0.361838446274569,
+      "F4": 0.0,
+      "total_fish": 0.361838446274569,
+      "phytoplankton": 149.57642051105555,
+      "zooplankton": 92.81498986649096,
+      "macrophytes": 78.87482193697777
+    }
+  ],
+  "ecosystem_risks": {
+    "invasive_species_suppression": 0.85,
+    "habitat_fragmentation_factor": 0.92,
+    "macrophyte_overgrazing_risk": "low",
+    "water_quality_index": 50.30249345343421
+  },
+  "key_findings": {
+    "ban_effectiveness": "moderate",
+    "trophic_cascade_direction": "top_down",
+    "ecosystem_stability": "degraded"
+  }
+}
