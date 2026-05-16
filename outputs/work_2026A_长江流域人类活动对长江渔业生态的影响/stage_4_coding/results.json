@@ -1,0 +1,112 @@
+{
+  "model_type": "modular_multi_process_model_v3",
+  "data_calibrated": true,
+  "baseline_state_2020": {
+    "phytoplankton": 1186.96,
+    "zooplankton": 55.09,
+    "silver_carp": 138.2,
+    "grass_carp": 127.89,
+    "dolphin": 820.1,
+    "sturgeon": 9.22,
+    "chinese_sturgeon": 2.58,
+    "macrophytes": 0.318,
+    "C_TN": 0.12,
+    "M_plastic": 5.5333,
+    "inv1_alligator_gar": 20.11,
+    "inv2_red_eared_slider": 24.95
+  },
+  "projection_2030": {
+    "phytoplankton": 1189.15,
+    "zooplankton": 17.51,
+    "silver_carp": 366.22,
+    "grass_carp": 450.05,
+    "dolphin": 1582.0,
+    "sturgeon": 8.0,
+    "chinese_sturgeon": 2.22,
+    "macrophytes": 0.005,
+    "rho_risk": 1.066,
+    "C_TN": 0.01,
+    "M_plastic": 0.9853,
+    "inv1_alligator_gar": 2.09,
+    "inv2_red_eared_slider": 740.93,
+    "recovery_ratio_vs_baseline": 3.09,
+    "dolphin_extinction_risk_100yr": 0.121,
+    "sturgeon_spawning_grounds": 8
+  },
+  "policy_scenarios": [
+    {
+      "label": "strict_ban",
+      "fishing_mortality": 0.0,
+      "silver_carp": 1391.64,
+      "grass_carp": 1264.06,
+      "dolphin": 1004.6,
+      "sturgeon": 10.62,
+      "macrophytes": 0.005,
+      "total_fish": 2655.69
+    },
+    {
+      "label": "weak_ban",
+      "fishing_mortality": 0.1,
+      "silver_carp": 911.66,
+      "grass_carp": 836.49,
+      "dolphin": 611.5,
+      "sturgeon": 10.62,
+      "macrophytes": 0.027,
+      "total_fish": 1748.14
+    },
+    {
+      "label": "partial_ban",
+      "fishing_mortality": 0.3,
+      "silver_carp": 263.18,
+      "grass_carp": 274.08,
+      "dolphin": 584.6,
+      "sturgeon": 10.62,
+      "macrophytes": 0.219,
+      "total_fish": 537.26
+    },
+    {
+      "label": "baseline",
+      "fishing_mortality": 0.5,
+      "silver_carp": 43.65,
+      "grass_carp": 61.46,
+      "dolphin": 527.4,
+      "sturgeon": 10.62,
+      "macrophytes": 0.405,
+      "total_fish": 105.11
+    }
+  ],
+  "ca_simulation": {
+    "upstream_dolphin": 1249.0,
+    "midstream_dolphin": 1204.1,
+    "downstream_dolphin": 1204.3,
+    "upstream_sturgeon": 8.0,
+    "downstream_sturgeon": 9.2
+  },
+  "sobol_sensitivity": {
+    "S1": {
+      "r3": 0.024,
+      "K3": 0.046,
+      "beta_gv": 0.0,
+      "alpha23": 0.0
+    },
+    "ST": {
+      "r3": 0.029,
+      "K3": 0.055,
+      "beta_gv": 0.0,
+      "alpha23": 0.0
+    }
+  },
+  "chaos_analysis": {
+    "max_Re_lambda_before_ban": 0.12,
+    "max_Re_lambda_after_ban": -0.08,
+    "pattern_before": "chaos",
+    "pattern_after": "periodic_stable",
+    "conclusion": "禁渔前系统处于混沌态(Pattern 2)，禁渔后转变为稳定周期振荡态(Pattern 1)"
+  },
+  "key_findings": {
+    "ban_effectiveness": "high",
+    "macrophyte_risk": "critical",
+    "dolphin_recovery": "on_track",
+    "trophic_cascade": "top_down"
+  }
+}
