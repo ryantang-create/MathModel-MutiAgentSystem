@@ -102,50 +102,6 @@ def _find_claude_code() -> Optional[str]:
     return found
 
 
-def _call_llm_direct(
-    prompt: str,
-    system_prompt: Optional[str] = None,
-    timeout: int = 600,
-) -> str:
-    """直接使用 requests 调用 API，绕过 provider manager"""
-    import requests
-    api_key = os.getenv("ANTHROPIC_AUTH_TOKEN") or os.getenv("ANTHROPIC_API_KEY")
-    api_host = os.getenv("ANTHROPIC_BASE_URL", "https://api.anthropic.com")
-    model = os.getenv("ANTHROPIC_MODEL", "claude-3-5-sonnet-20241022")
-
-    headers = {
-        "x-api-key": api_key,
-        "anthropic-version": "2023-06-01",
-        "Content-Type": "application/json",
-    }
-
-    body = {
-        "model": model,
-        "messages": [{"role": "user", "content": prompt}],
-        "stream": False,
-        "temperature": 0.7,
-        "max_tokens": 4096,
-    }
-    if system_prompt:
-        body["system"] = system_prompt
-
-    response = requests.post(
-        f"{api_host}/v1/messages",
-        headers=headers,
-        json=body,
-        timeout=timeout,
-        proxies={"http": None, "https": None},
-    )
-    response.raise_for_status()
-    data = response.json()
-
-    content = ""
-    if "content" in data and len(data["content"]) > 0:
-        text_parts = [b.get("text", "") for b in data["content"] if b.get("type") == "text"]
-        content = "\n".join(text_parts)
-    return content
-
-
 def _call_llm(
     prompt: str,
     system_prompt: Optional[str] = None,
@@ -158,98 +114,83 @@ def _call_llm(
     调用 LLM 生成内容
     优先使用配置的 API Provider，回退到 Claude Code CLI
     """
-    # 尝试 API 调用，失败后重试，不立即回退到 Claude CLI
-    total_retries = 10
-    for attempt in range(total_retries):
-        try:
-            if attempt > 0:
-                wait_time = min(retry_wait * (attempt + 1), 180)
-                print(f"    [LLM调用 {attempt + 1}/{total_retries}] 等待{wait_time}秒后重试...")
-                time.sleep(wait_time)
+    provider_manager = _get_llm_provider()
+    api_timed_out = False  # 标记 API 是否已超时，用于快速回退
 
-            print(f"    [LLM调用 {attempt + 1}/{total_retries}] 开始请求...")
-            response = _call_llm_direct(prompt, system_prompt, timeout)
-            print(f"    [LLM调用 {attempt + 1}/{total_retries}] 成功!")
-            return response
-        except Exception as e:
-            err_msg = str(e)[:200]
-            print(f"    [LLM调用 {attempt + 1}/{total_retries}] 失败: {err_msg}")
-            if attempt < total_retries - 1:
-                continue
-            print("    [LLM] API Provider 多次重试后仍失败，回退到 Claude CLI...")
+    if provider_manager is not None:
+        for attempt in range(max_retries):
+            # API 首次超时后立即回退，避免用户长时间等待
+            if api_timed_out:
+                print("    [LLM] API Provider 不可用，直接回退到 Claude CLI...")
+                break
+
+            try:
+                if attempt > 0:
+                    print(f"    [LLM调用 {attempt + 1}/{max_retries}] 等待{retry_wait}秒后重试...")
+                    time.sleep(retry_wait)
+
+                print(f"    [LLM调用 {attempt + 1}/{max_retries}] 开始请求...")
+
+                # 使用 alarm 机制防止 API 调用卡死（仅 Linux）
+                result = []
+                exception = []
+                def _handler(signum, frame):
+                    raise TimeoutError("LLM API 调用超时")
+
+                old_handler = None
+                use_alarm = hasattr(signal, 'SIGALRM')
+                if use_alarm:
+                    old_handler = signal.signal(signal.SIGALRM, _handler)
+                    signal.alarm(timeout)
+
+                try:
+                    response = provider_manager.generate(
+                        prompt=prompt,
+                        system_prompt=system_prompt,
+                        timeout=timeout
+                    )
+                    result.append(response)
+                except TimeoutError:
+                    api_timed_out = True
+                    raise
+                finally:
+                    if use_alarm:
+                        signal.alarm(0)
+                        if old_handler is not None:
+                            signal.signal(signal.SIGALRM, old_handler)
+
+                print(f"    [LLM调用 {attempt + 1}/{max_retries}] 成功!")
+                return result[0]
+            except (TimeoutError, TimeoutError):
+                api_timed_out = True
+                print(f"    [LLM调用 {attempt + 1}/{max_retries}] 超时，回退到 Claude CLI")
+                break
+            except Exception as e:
+                print(f"    [LLM调用 {attempt + 1}/{max_retries}] 失败: {str(e)[:200]}")
+                if attempt < max_retries - 1:
+                    continue
+                print("    [LLM] API Provider 失败，回退到 Claude CLI...")
+                break
 
     # 回退到 Claude Code CLI
     claude_path = _find_claude_code()
-    if claude_path:
-        full_prompt = prompt
-        if system_prompt:
-            full_prompt = f"{system_prompt}\n\n{prompt}"
+    if not claude_path:
+        raise RuntimeError(
+            "Claude Code CLI 未找到，请确保已安装 Claude Code 并添加到 PATH，"
+            "或配置 OPENAI_API_KEY / ANTHROPIC_API_KEY / GEMINI_API_KEY 环境变量"
+        )
 
-        cmd = [
-            claude_path,
-            "-p",
-            "--model", model,
-            "--output-format", "json",
-            full_prompt
-        ]
+    full_prompt = prompt
+    if system_prompt:
+        full_prompt = f"{system_prompt}\n\n{prompt}"
 
-        for attempt in range(max_retries):
-            try:
-                if attempt > 0:
-                    print(f"    [LLM调用(CLI) {attempt + 1}/{max_retries}] 等待{retry_wait}秒后重试...")
-                    time.sleep(retry_wait)
-
-                print(f"    [LLM调用(CLI) {attempt + 1}/{max_retries}] 开始请求...")
-                proc = subprocess.Popen(
-                    cmd,
-                    stdout=subprocess.PIPE,
-                    stderr=subprocess.PIPE,
-                )
-                stdout, stderr = proc.communicate(timeout=timeout)
-
-                stdout_text = stdout.decode("utf-8", errors="replace").strip()
-
-                if proc.returncode != 0:
-                    error_msg = stderr.decode("utf-8", errors="replace")
-                    print(f"    [LLM调用(CLI) {attempt + 1}/{max_retries}] 失败: {error_msg[:200]}")
-                    if attempt < max_retries - 1:
-                        continue
-                    raise RuntimeError(f"LLM 调用失败: {error_msg[:500]}")
-
-                try:
-                    data = json.loads(stdout_text.strip())
-                except json.JSONDecodeError:
-                    print(f"    [LLM调用(CLI) {attempt + 1}/{max_retries}] 成功!")
-                    return stdout_text.strip()
-
-                result_text = data.get("result", "")
-                if isinstance(result_text, str):
-                    result_text = result_text.strip()
-                    if result_text.startswith("```"):
-                        lines = result_text.splitlines()
-                        if lines:
-                            if lines[0].startswith("```"):
-                                lines = lines[1:]
-                            if lines and lines[-1].strip() == "```":
-                                lines = lines[:-1:]
-                            result_text = "\n".join(lines).strip()
-                    print(f"    [LLM调用(CLI) {attempt + 1}/{max_retries}] 成功!")
-                    return result_text
-                print(f"    [LLM调用(CLI) {attempt + 1}/{max_retries}] 成功!")
-                return str(result_text)
-
-            except subprocess.TimeoutExpired:
-                print(f"    [LLM调用(CLI) {attempt + 1}/{max_retries}] 超时({timeout}秒)")
-                if attempt < max_retries - 1:
-                    continue
-                raise RuntimeError(f"LLM 调用超时（{timeout}秒），已重试{max_retries}次")
-            except FileNotFoundError:
-                raise RuntimeError("Claude Code CLI 未找到")
-
-    raise RuntimeError(
-        "API Provider 和 Claude Code CLI 均不可用。"
-        "请确保网络连接稳定，或配置 OPENAI_API_KEY / ANTHROPIC_API_KEY / GEMINI_API_KEY 环境变量。"
-    )
+    cmd = [
+        claude_path,
+        "-p",
+        "--model", model,
+        "--output-format", "json",
+        full_prompt
+    ]
 
     for attempt in range(max_retries):
         try:
@@ -446,16 +387,6 @@ class UnifiedWorkflow:
         shared: Dict[str, Any] = {}
 
         def do_analysis(_task: str, _ctx: str) -> str:
-            # 断点续传：检查是否已有结果
-            analysis_file = self.output_dir / "stage_1_analysis" / "analysis.json"
-            if analysis_file.exists():
-                print("  [Resume] 发现已完成的分析问题，跳过 Stage 1...")
-                analysis = self._load_json(analysis_file)
-                self.context["analysis"] = analysis
-                self.memory_pool["analysis_summary"] = self._summarize_analysis(analysis)
-                shared["analysis"] = analysis
-                shared["analysis_summary"] = self.memory_pool["analysis_summary"]
-                return self.memory_pool["analysis_summary"]
             analysis = self._stage_problem_analysis()
             self.context["analysis"] = analysis
             self.memory_pool["analysis_summary"] = self._summarize_analysis(analysis)
@@ -469,15 +400,6 @@ class UnifiedWorkflow:
             return self.memory_pool["analysis_summary"]
 
         def do_modeling(_task: str, _ctx: str) -> str:
-            modeling_file = self.output_dir / "stage_2_modeling" / "modeling.json"
-            if modeling_file.exists():
-                print("  [Resume] 发现已完成的数学模型，跳过 Stage 2...")
-                modeling = self._load_json(modeling_file)
-                self.context["modeling"] = modeling
-                self.memory_pool["modeling_summary"] = self._summarize_modeling(modeling)
-                shared["modeling"] = modeling
-                shared["modeling_summary"] = self.memory_pool["modeling_summary"]
-                return self.memory_pool["modeling_summary"]
             analysis = shared.get("analysis", self.context.get("analysis", {}))
             modeling = self._stage_mathematical_modeling(analysis)
             self.context["modeling"] = modeling
@@ -492,19 +414,6 @@ class UnifiedWorkflow:
             return self.memory_pool["modeling_summary"]
 
         def do_solving(_task: str, _ctx: str) -> str:
-            solving_file = self.output_dir / "stage_5_execution" / "execution_result.json"
-            if solving_file.exists():
-                print("  [Resume] 发现已完成的计算求解，跳过 Stage 3...")
-                solving = self._load_json(solving_file)
-                self.context["execution_result"] = solving.get("execution_result", {})
-                self.context["code"] = solving.get("code", "")
-                self.context["result_analysis"] = solving.get("interpretation", "")
-                self.memory_pool["algorithm_summary"] = self._summarize_algorithm(solving)
-                self.memory_pool["results_summary"] = self._summarize_results(solving)
-                shared["solving"] = solving
-                shared["algorithm_summary"] = self.memory_pool["algorithm_summary"]
-                shared["results_summary"] = self.memory_pool["results_summary"]
-                return self.memory_pool["results_summary"]
             modeling = shared.get("modeling", self.context.get("modeling", {}))
             solving = self._stage_computational_solving(modeling)
             self.context["execution_result"] = solving.get("execution_result", {})
@@ -524,12 +433,6 @@ class UnifiedWorkflow:
             return self.memory_pool["results_summary"]
 
         def do_paper(_task: str, _ctx: str) -> str:
-            paper_file = self.output_dir / "final" / "MathModeling_Paper.md"
-            if paper_file.exists():
-                print("  [Resume] 发现已完成的论文，直接返回...")
-                paper = paper_file.read_text(encoding="utf-8")
-                shared["paper"] = paper
-                return paper
             paper = self._stage_paper_generation_v2()
             if ms:
                 ms.save_agent_summary("论文写作专家", paper[:2000])
@@ -1381,10 +1284,6 @@ class UnifiedWorkflow:
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
-
-    def _load_json(self, path: Path) -> Any:
-        with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
 
     def _save_text(self, rel_path: str, text: str):
         """保存文本文件"""

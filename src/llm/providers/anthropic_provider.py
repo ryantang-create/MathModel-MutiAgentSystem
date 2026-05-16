@@ -30,7 +30,10 @@ class AnthropicProvider(BaseLLMProvider):
         if not config.model:
             config.model = self.DEFAULT_MODEL
         super().__init__(config)
-        # 不复用 client，每次请求创建新的连接，避免长连接导致的 Server disconnected 问题
+        self.client = httpx.Client(
+            timeout=config.timeout,
+            headers=self._get_headers()
+        )
 
     def _validate_config(self) -> None:
         if not self.config.api_key:
@@ -79,18 +82,12 @@ class AnthropicProvider(BaseLLMProvider):
         """同步生成"""
         body = self._build_request_body(prompt, system_prompt, **kwargs)
 
-        with httpx.Client(
-            timeout=self.config.timeout,
-            headers=self._get_headers(),
-            http1=True,
-            http2=False,
-        ) as client:
-            response = client.post(
-                f"{self.config.api_host}/v1/messages",
-                json=body
-            )
-            response.raise_for_status()
-            data = response.json()
+        response = self.client.post(
+            f"{self.config.api_host}/v1/messages",
+            json=body
+        )
+        response.raise_for_status()
+        data = response.json()
 
         content = ""
         if "content" in data and len(data["content"]) > 0:
